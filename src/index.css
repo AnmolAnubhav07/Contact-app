@@ -1,114 +1,378 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-body {
-  margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
-}
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* =========================
+   PREMIUM MODERN UI THEME
+========================= */
+
+:root {
+  --bg: #0f1117;
+  --bg-secondary: #171923;
+  --card: rgba(255, 255, 255, 0.06);
+
+  --text: #d1d5db;
+  --text-light: #9ca3af;
+  --heading: #ffffff;
+
+  --border: rgba(255, 255, 255, 0.08);
+
+  --primary: #8b5cf6;
+  --primary-2: #6366f1;
+  --primary-hover: #a78bfa;
+
+  --success: #22c55e;
+  --danger: #ef4444;
+
+  --shadow:
+    0 10px 30px rgba(0, 0, 0, 0.35);
+
+  --glass:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.08),
+      rgba(255, 255, 255, 0.03)
+    );
+
+  --radius: 22px;
+
+  --sans: Inter, system-ui, sans-serif;
+  --mono: "JetBrains Mono", monospace;
+
+  font-family: var(--sans);
+  color: var(--text);
+  background: radial-gradient(
+      circle at top left,
+      rgba(139, 92, 246, 0.18),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(99, 102, 241, 0.15),
+      transparent 30%
+    ),
+    var(--bg);
+
+  line-height: 1.6;
+  letter-spacing: 0.2px;
+}
+
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--bg);
+}
+
+/* Animated Background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+  z-index: -1;
+}
+
+/* =========================
+   APP CONTAINER
+========================= */
+
+#root {
+  width: 100%;
+  max-width: 1250px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+/* =========================
+   GLASS CARD
+========================= */
+
+.glass-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border-radius: var(--radius);
+  padding: 28px;
+
+  box-shadow: var(--shadow);
+
+  transition: all 0.35s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(139, 92, 246, 0.4);
+}
+
+/* =========================
+   HEADINGS
+========================= */
+
+h1,
+h2,
+h3 {
+  color: var(--heading);
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 4rem;
+  line-height: 1.1;
+  margin-bottom: 18px;
+  letter-spacing: -2px;
+
+  background: linear-gradient(
+    90deg,
+    #ffffff,
+    #a78bfa,
+    #818cf8
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+p {
+  color: var(--text-light);
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+.input-group {
+  position: relative;
+  margin-top: 18px;
+}
+
+.input {
+  width: 100%;
+  padding: 16px 54px 16px 18px;
+
+  border-radius: 16px;
+  border: 1px solid var(--border);
+
+  background: rgba(255,255,255,0.05);
+
+  color: white;
+  font-size: 1rem;
+
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.input::placeholder {
+  color: #6b7280;
+}
+
+.input:focus {
+  border-color: var(--primary);
+  box-shadow:
+    0 0 0 4px rgba(139, 92, 246, 0.18);
+}
+
+/* =========================
+   PASSWORD TOGGLE
+========================= */
+
+.password-toggle {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  cursor: pointer;
+
+  color: #9ca3af;
+  font-size: 1rem;
+
+  transition: 0.3s;
+}
+
+.password-toggle:hover {
+  color: white;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  padding: 14px 24px;
+  margin-top: 18px;
+
+  border: none;
+  border-radius: 16px;
+
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    var(--primary-2)
+  );
+
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+
+  cursor: pointer;
+
+  transition: all 0.35s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px) scale(1.02);
+
+  background: linear-gradient(
+    135deg,
+    var(--primary-hover),
+    var(--primary)
+  );
+
+  box-shadow:
+    0 10px 25px rgba(139, 92, 246, 0.35);
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+/* =========================
+   PASSWORD STRENGTH
+========================= */
+
+.password-strength {
+  margin-top: 14px;
+}
+
+.strength-bar {
+  height: 8px;
+  width: 100%;
+
+  border-radius: 999px;
+  overflow: hidden;
+
+  background: rgba(255,255,255,0.08);
+}
+
+.strength-fill {
+  height: 100%;
+  width: 70%;
+
+  border-radius: 999px;
+
+  background: linear-gradient(
+    90deg,
+    #f59e0b,
+    #22c55e
+  );
+}
+
+/* =========================
+   FEATURE BOXES
+========================= */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 22px;
+  margin-top: 40px;
+}
+
+.feature-card {
+  padding: 24px;
+  border-radius: 20px;
+
+  background: rgba(255,255,255,0.04);
+
+  border: 1px solid var(--border);
+
+  transition: 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(139,92,246,0.4);
+}
+
+.feature-card h3 {
+  margin-bottom: 10px;
+}
+
+/* =========================
+   BADGES
+========================= */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 14px;
+
+  border-radius: 999px;
+
+  background: rgba(139,92,246,0.12);
+
+  color: #c4b5fd;
+
+  border: 1px solid rgba(139,92,246,0.25);
+
+  font-size: 0.9rem;
+}
+
+/* =========================
+   CODE BLOCK
+========================= */
+
+code {
+  background: rgba(255,255,255,0.07);
+  padding: 4px 10px;
+  border-radius: 8px;
+
+  color: #e9d5ff;
+
+  font-family: var(--mono);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  .glass-card {
+    padding: 22px;
+  }
+
+  .button {
+    width: 100%;
+  }
+}
